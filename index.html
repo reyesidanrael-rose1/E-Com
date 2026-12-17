@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDRAMIG Hardware &amp; Supply — DIY, Tools &amp; Home Improvement</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#catalog" class="brand" id="brandHome" aria-label="IDRAMIG Hardware & Supply Home">
+        <svg class="brand-logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="#f97316" />
+          <path d="M13 27 L20 12 L27 27 Z" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" />
+          <rect x="17.5" y="21" width="5" height="6" fill="#0f172a" />
+          <path d="M10 29 H30" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">IDRAMIG</span>
+          <span class="brand-sub">Hardware &amp; Supply</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="catalog">Catalog</button>
+        <button class="nav-btn" data-view="orders">Orders</button>
+        <button class="nav-btn" data-view="admin">Admin</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="accountBtn" aria-label="Account and Sign In">
+          <span id="accountLabel">Sign In</span>
+        </button>
+        <button class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span class="badge tabular-nums" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <section id="view-catalog" class="view active" aria-labelledby="catalogHeading">
+      <div class="hero-strip">
+        <div>
+          <h1 id="catalogHeading">Build, Repair &amp; Upgrade with Confidence</h1>
+          <p>Quality tools, hardware, paint, electrical, and plumbing essentials with real-time stock tracking.</p>
+        </div>
+      </div>
+
+      <div class="toolbar" role="search">
+        <div class="field-group search-group">
+          <label for="searchInput" class="sr-only">Search products</label>
+          <input type="search" id="searchInput" placeholder="Search tools, SKU, paint, fasteners..." />
+        </div>
+        <div class="field-group">
+          <label for="categoryFilter" class="sr-only">Filter by category</label>
+          <select id="categoryFilter">
+            <option value="ALL">All Categories</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="stockFilter" class="sr-only">Filter by stock status</label>
+          <select id="stockFilter">
+            <option value="ALL">All Stock States</option>
+            <option value="IN_STOCK">In Stock</option>
+            <option value="LOW_STOCK">Low Stock</option>
+            <option value="OUT_OF_STOCK">Out of Stock</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sortSelect" class="sr-only">Sort products</label>
+          <select id="sortSelect">
+            <option value="newest">Sort: Newest</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="name_asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="view-orders" class="view" aria-labelledby="ordersHeading">
+      <div class="section-header">
+        <h2 id="ordersHeading">My Orders</h2>
+        <button class="btn btn-secondary" data-view-jump="catalog">Back to Catalog</button>
+      </div>
+      <div id="ordersContent"></div>
+    </section>
+
+    <section id="view-admin" class="view" aria-labelledby="adminHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="adminHeading">Store Management</h2>
+          <p class="muted">Manage product inventory, pricing (stored in centavos), and order fulfillment statuses.</p>
+        </div>
+        <button class="btn btn-primary" id="newProductBtn">+ Add Product</button>
+      </div>
+
+      <div class="admin-grid">
+        <div class="card">
+          <h3>Inventory Catalog</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>All Orders</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer" aria-hidden="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-backdrop" id="cartBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="cartDrawerTitle">Shopping Cart</h2>
+        <button class="icon-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cartItemsContainer" class="drawer-body"></div>
+      <div id="cartSummaryContainer" class="drawer-footer"></div>
+    </div>
+  </aside>
+
+  <div id="productModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close-modal="productModal"></div>
+    <div class="modal-dialog modal-lg">
+      <button class="icon-close modal-close" data-close-modal="productModal" aria-label="Close product details">&times;</button>
+      <div id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="checkoutTitle">
+    <div class="modal-backdrop" data-close-modal="checkoutModal"></div>
+    <div class="modal-dialog modal-lg">
+      <button class="icon-close modal-close" data-close-modal="checkoutModal" aria-label="Close checkout">&times;</button>
+      <h2 id="checkoutTitle">Checkout</h2>
+      <div id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-close-modal="authModal"></div>
+    <div class="modal-dialog modal-sm">
+      <button class="icon-close modal-close" data-close-modal="authModal" aria-label="Close account modal">&times;</button>
+      <div id="authContent"></div>
+    </div>
+  </div>
+
+  <div id="receiptModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="receiptTitle">
+    <div class="modal-backdrop" data-close-modal="receiptModal"></div>
+    <div class="modal-dialog modal-md">
+      <button class="icon-close modal-close no-print" data-close-modal="receiptModal" aria-label="Close receipt">&times;</button>
+      <div id="receiptContent"></div>
+      <div class="modal-actions no-print">
+        <button class="btn btn-primary" id="printReceiptBtn">Print Receipt</button>
+        <button class="btn btn-secondary" data-close-modal="receiptModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminProductModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="adminProductModalTitle">
+    <div class="modal-backdrop" data-close-modal="adminProductModal"></div>
+    <div class="modal-dialog modal-md">
+      <button class="icon-close modal-close" data-close-modal="adminProductModal" aria-label="Close product form">&times;</button>
+      <h2 id="adminProductModalTitle">Add Product</h2>
+      <form id="adminProductForm" novalidate>
+        <input type="hidden" id="apId" />
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="apTitle">Product Title *</label>
+            <input type="text" id="apTitle" required />
+            <span class="field-error" id="err-apTitle"></span>
+          </div>
+          <div class="form-field">
+            <label for="apSku">SKU *</label>
+            <input type="text" id="apSku" required placeholder="e.g. IDR-PWR-010" />
+            <span class="field-error" id="err-apSku"></span>
+          </div>
+          <div class="form-field">
+            <label for="apCategory">Category *</label>
+            <select id="apCategory" required>
+              <option value="Power Tools">Power Tools</option>
+              <option value="Hand Tools">Hand Tools</option>
+              <option value="Paint & Supplies">Paint &amp; Supplies</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Hardware & Fasteners">Hardware &amp; Fasteners</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="apPrice">Unit Price (PHP) *</label>
+            <input type="number" id="apPrice" step="0.01" min="0" required />
+            <span class="field-error" id="err-apPrice"></span>
+          </div>
+          <div class="form-field">
+            <label for="apStock">Stock Quantity *</label>
+            <input type="number" id="apStock" step="1" min="0" required />
+            <span class="field-error" id="err-apStock"></span>
+          </div>
+          <div class="form-field">
+            <label for="apVariants">Variants (comma-separated)</label>
+            <input type="text" id="apVariants" placeholder="e.g. Standard, Pro Kit" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="apDesc">Description *</label>
+          <textarea id="apDesc" rows="3" required></textarea>
+          <span class="field-error" id="err-apDesc"></span>
+        </div>
+        <div class="form-field">
+          <label for="apImage">Image URL (optional)</label>
+          <input type="url" id="apImage" placeholder="https://..." />
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+          <button type="button" class="btn btn-secondary" data-close-modal="adminProductModal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 IDRAMIG Hardware &amp; Supply. Built for DIYers &amp; Builders.</p>
+      <p class="muted">Demo account: <code>demo@idramig.ph</code> / <code>password123</code></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
